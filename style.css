@@ -86,3 +86,76 @@ body {
     font-weight: 500;
     color: var(--secondary-text-color);
 }
+
+/* Menu General */
+.menu-group {
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.menu-header {
+    width: 100%;
+    height: fit-content;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.menu-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.menu-header-icon {
+    width: 10px;
+    height: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-hide-icon {
+    object-fit: cover;
+    height: 100%;
+}
+
+.menu-content {
+    width: 100%;
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.25s;
+}
+
+.menu-option {
+    width: 100%;
+    height: 48px;
+    padding: 0 12px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.menu-option:active {
+    background-color: var(--primary-color);
+}
+
+.menu-option-icon {
+    height: 32px;
+    width: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-option-name {
+    font-size: 16px;
+    font-weight: 500;
+}
