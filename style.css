@@ -121,6 +121,7 @@ body {
 .menu-hide-icon {
     object-fit: cover;
     height: 100%;
+    transition: transform 0.1s;
 }
 
 .menu-content {
@@ -128,6 +129,20 @@ body {
     display: grid;
     grid-template-rows: 1fr;
     transition: grid-template-rows 0.25s;
+}
+
+/* Menu collaps */
+.menu-group.collapsed .menu-hide-icon {
+    transform: rotate(-180deg);
+}
+
+.menu-content > .menu-content-inner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.menu-group.collapsed .menu-content {
+    grid-template-rows: 0fr;
 }
 
 .menu-option {
