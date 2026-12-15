@@ -78,13 +78,14 @@
             <div id="create-project-modal">
                 <h2>Create new project</h2>
 
-                <div class="modal-content">
+                <form class="modal-form">
                     <div class="modal-row">
-                        <div class="modal-group">
+                        <div class="modal-group" id="project-name-group">
                             <label for="project-name" class="modal-group-name">Project name</label>
-                            <input type="text" id="project-name" name="project-name">
+                            <input type="text" id="project-name" name="project-name" placeholder="e.g. Brand redesign">
                         </div>
-                        <div class="modal-group">
+
+                        <div class="modal-group" id="project-icon-group">
                             <label for="project-icon">Change icon</label>
                             <select name="project-color" id="project-color">
                                 <option value="" disabled selected>Select color</option>
@@ -96,7 +97,40 @@
                             </select>
                         </div>
                     </div>
-                </div>
+
+                    <div class="modal-row">
+                        <div class="modal-group">
+                            <label for="project-status">Status</label>
+                            <select name="project-status" id="project-status">
+                                <option value="" disabled selected>Select status</option>
+                                <option value="active">Active</option>
+                                <option value="paused">Paused</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+
+                        <div class="modal-group">
+                            <label for="deadline-btn">Deadline</label>
+                            <button type="button" id="deadline-btn">
+                                <img src="img/calendar-icon.svg" alt="Deadline">
+                                <span id="deadline-text">No deadline</span>
+                            </button>
+                            <input type="date" id="project-deadline" name="project-deadline" hidden>
+                        </div>
+                    </div>
+
+                    <div class="modal-row">
+                        <div class="modal-group">
+                            <label for="project-description">Description</label>
+                            <textarea name="project-description" id="project-description"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="modal-row">
+                        <button type="button" id="modal-cancel-btn">Cancel</button>
+                        <button type="button" id="modal-create-btn">Create project</button>
+                    </div>
+                </form>
             </div>
         </div>
     </main>

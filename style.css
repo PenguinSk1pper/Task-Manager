@@ -1,3 +1,4 @@
+/* Variables */
 :root {
     /* Colors */
     --primary-color: #FFFFFF;
@@ -7,9 +8,10 @@
     --secondary-text-color: #999999;
 
     /* Box Shadow */
-    --box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.25);
+    --box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.15);
 }
 
+/* General */
 * {
     margin: 0;
     padding: 0;
@@ -22,6 +24,11 @@ body {
     display: flex;
 }
 
+button, select {
+    cursor: pointer;
+}
+
+/* Sidebar */
 #sidebar {
     width: 288px;
     display: flex;
@@ -177,11 +184,12 @@ body {
 
 /* Main */
 main {
+    background-color: var(--primary-color);
     position: relative;
     flex: 1;
 }
 
-/* Modal General */
+/* Project modal */
 #create-project-overlay {
     position: fixed;
     inset: 0;
@@ -191,10 +199,17 @@ main {
     display: none;
 }
 
+#create-project-overlay.active {
+    display: block;
+}
+
 #create-project-modal {
     display: flex;
+    flex-direction: column;
+    gap: 48px;
     padding: 32px;
     max-height: 90vh;
+    overflow-y: auto;
     height: fit-content;
     width: 50vw;
     background-color: var(--primary-color);
@@ -207,6 +222,71 @@ main {
     border-radius: 12px;
 }
 
-#create-project-overlay.active {
-    display: block;
+#create-project-modal > h2 {
+    font-size: 32px;
+    font-weight: 600;
+}
+
+/* Modal form general */
+.modal-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.modal-row {
+    width: 100%;
+    display: flex;
+    gap: 16px;
+}
+
+.modal-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.modal-group > label {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Project modal content */
+#project-name-group { flex: 3; }
+#project-icon-group { flex: 1; }
+
+.modal-group > input, select, button, textarea {
+    background-color: var(--primary-color);
+    border-radius: 4px;
+    border: none;
+    box-shadow: var(--box-shadow);
+    padding: 0 8px;
+    height: 32px;
+
+    font-size: 14px;
+}
+
+.modal-group > input, select, button, textarea {
+    width: 100%;
+}
+
+.modal-group > textarea {
+    resize: vertical;
+    padding: 8px;
+    min-height: 128px;
+}
+
+#deadline-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+#modal-create-btn {
+    color: var(--primary-color);
+    background-color: var(--accent-color);
 }
