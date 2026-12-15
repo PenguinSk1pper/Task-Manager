@@ -5,7 +5,7 @@ document.querySelectorAll(".menu-header").forEach(header => {
     });
 });
 
-// Project modal
+// --- Project modal ----
 let modalOverlay = document.querySelector("#create-project-overlay");
 
 function displayModal() {
@@ -19,6 +19,17 @@ function hideModal(element) {
 document.querySelector("#create-project").addEventListener("click", displayModal);
 
 // Hide modal by click on overlay
-document.querySelector("#create-project-overlay").addEventListener("click", (event) => {
+modalOverlay.addEventListener("click", event => {
     hideModal(event.target);
+});
+
+//Hide modal by clikck cancel
+document.querySelector("#modal-cancel-btn").addEventListener("click", () => {
+    hideModal(modalOverlay);
+});
+
+// Hide modal by click Esc
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && modalOverlay.classList.contains("active"))
+        hideModal(modalOverlay);
 });
